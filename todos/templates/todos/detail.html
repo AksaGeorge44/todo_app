@@ -1,0 +1,10 @@
+{% extends "todos/base.html" %}
+{% block content %}
+<div class="container">
+  <h2>{{ todo.title }}</h2>
+  <p>{{ todo.description|default:"No description." }}</p>
+  <p>Completed: {{ todo.completed }}</p>
+  <a href="{% url 'todos:edit' todo.pk %}">Edit</a> |
+  <a href="{% url 'todos:index' %}">Back</a>
+</div>
+{% endblock %}

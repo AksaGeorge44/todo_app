@@ -1,0 +1,15 @@
+{% extends "todos/base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Edit</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Title</label>
+    <input name="title" value="{{ todo.title }}" required>
+    <label>Description</label>
+    <textarea name="description">{{ todo.description }}</textarea>
+    <button type="submit">Save</button>
+  </form>
+  <a href="{% url 'todos:detail' todo.pk %}">Cancel</a>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "todos/base.html" %}
+{% load static %}
+{% block content %}
+<section class="container">
+  <h2>Your Todos</h2>
+
+  <form method="post" class="todo-form">
+    {% csrf_token %}
+    <input name="title" placeholder="Todo title" required>
+    <input name="description" placeholder="Description">
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="todo-list">
+    {% for t in todos %}
+    <li data-id="{{ t.id }}" class="todo-item {% if t.completed %}done{% endif %}">
+      <div class="left">
+        <button class="toggle-btn" data-id="{{ t.id }}">[✓]</button>
+        <a href="{% url 'todos:detail' t.pk %}"><strong>{{ t.title }}</strong></a>
+        <div class="desc">{{ t.description|default:"No description" }}</div>
+      </div>
+      <div class="right">
+        <a href="{% url 'todos:edit' t.pk %}">Edit</a>
+        <form method="post" action="{% url 'todos:delete' t.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    </li>
+    {% empty %}
+    <li>No todos yet — add one above!</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
